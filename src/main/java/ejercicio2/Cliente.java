@@ -26,15 +26,12 @@ public class Cliente implements Runnable {
     @Override
     public void run() {
         try {
-            // 1. Compra durante un tiempo aleatorio (entre 0,5 y 3 segundos)
             Thread.sleep(500 + aleatorio.nextInt(2500));
 
-            // 2. Elige una caja al azar y se pone en su cola
             Caja caja = cajas[aleatorio.nextInt(cajas.length)];
             System.out.println("Cliente " + numero + " se pone en la cola de la caja " + caja.getNumero());
             caja.entrar();
 
-            // 3. Paga; el finally libera la caja aunque haya una interrupción
             try {
                 Thread.sleep(1000);
                 int importe = 1 + aleatorio.nextInt(100);
@@ -47,7 +44,6 @@ public class Cliente implements Runnable {
             System.out.println("El cliente " + numero + " ha sido interrumpido.");
             Thread.currentThread().interrupt();
         } finally {
-            // 4. Avisa de que este cliente ya ha terminado
             cierre.countDown();
         }
     }
