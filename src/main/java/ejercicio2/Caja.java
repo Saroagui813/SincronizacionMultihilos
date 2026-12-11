@@ -6,7 +6,7 @@ public class Caja {
 
     private final int numero;
 
-    private final Semaphore semaforo = new Semaphore(1, true);
+    public Semaphore semaforo = new Semaphore(1, true);
 
     public Caja(int numero) {
         this.numero = numero;

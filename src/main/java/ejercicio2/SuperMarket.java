@@ -6,14 +6,6 @@ public class SuperMarket {
 
     private int resultados = 0;
 
-    public synchronized void ingresar(int importe) {
-        resultados += importe;
-    }
-
-    public synchronized int getResultados() {
-        return resultados;
-    }
-
     public static void main(String[] args) {
         int m = 0;
         int n = 0;
@@ -26,7 +18,7 @@ public class SuperMarket {
             }
         }
         if (m <= 0 || n <= 0) {
-            System.out.println("Uso: java ejercicio2.SuperMarket <clientes M> <cajas N> (ambos mayores que 0)");
+            System.out.println("Los argumentos deben de ser mayores que 0.");
             return;
         }
 
@@ -54,5 +46,13 @@ public class SuperMarket {
 
         System.out.println("Supermercado cerrado.");
         System.out.println("Ganancias: " + supermercado.getResultados());
+    }
+
+    public synchronized void ingresar(int importe) {
+        resultados += importe;
+    }
+
+    public synchronized int getResultados() {
+        return resultados;
     }
 }
